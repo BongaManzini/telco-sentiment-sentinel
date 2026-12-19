@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}SA Banking & Telco Sentiment Sentinel{% endblock %}</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #020617; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col selection:bg-rose-500/20 selection:text-rose-400">
+
+  <!-- Ambient lighting backgrounds -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="absolute -top-32 right-1/4 w-[500px] h-[500px] bg-rose-600/10 rounded-full blur-[150px]"></div>
+    <div class="absolute top-1/2 -left-40 w-[500px] h-[500px] bg-cyan-600/10 rounded-full blur-[160px]"></div>
+    <div class="absolute -bottom-40 right-10 w-[500px] h-[500px] bg-indigo-600/10 rounded-full blur-[150px]"></div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <nav class="relative z-50 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md sticky top-0">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        
+        <!-- Logo & Branding -->
+        <div class="flex items-center gap-3">
+          <a href="/" class="flex items-center gap-2.5 group">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-rose-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-rose-500/20 group-hover:scale-105 transition-transform">
+              <i data-lucide="activity" class="w-5 h-5 text-white"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="font-extrabold text-base tracking-tight text-white group-hover:text-rose-400 transition-colors">Sentiment Sentinel</span>
+                <span class="px-1.5 py-0.2 rounded text-[10px] font-mono font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30">10-Year</span>
+              </div>
+              <p class="text-[10px] font-mono text-slate-400 -mt-0.5">South African Banking & Telco Intelligence</p>
+            </div>
+          </a>
+        </div>
+
+        <!-- Desktop Navigation Links -->
+        <div class="hidden md:flex items-center gap-1">
+          <a href="/" class="px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-900 transition-colors flex items-center gap-1.5">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 text-slate-400"></i>
+            <span>Overview</span>
+          </a>
+
+          <!-- Banks Dropdown -->
+          <div class="relative group">
+            <button class="px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-900 transition-colors flex items-center gap-1.5">
+              <i data-lucide="building-2" class="w-4 h-4 text-slate-400"></i>
+              <span>Banks Profiles</span>
+              <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-500 group-hover:rotate-180 transition-transform"></i>
+            </button>
+            <div class="absolute left-0 mt-1 w-56 rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl p-2 hidden group-hover:block transition-all z-50">
+              <a href="/bank/standard_bank" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-slate-300 hover:text-white hover:bg-slate-800 transition-colors">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#0033aa]"></span>
+                <span>Standard Bank</span>
+              </a>
+              <a href="/bank/firstrand_fnb" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-slate-300 hover:text-white hover:bg-slate-800 transition-colors">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#009999]"></span>
+                <span>FirstRand / FNB</span>
+              </a>
+              <a href="/bank/nedbank" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-slate-300 hover:text-white hover:bg-slate-800 transition-colors">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#007a3d]"></span>
+                <span>Nedbank Group</span>
+              </a>
+              <a href="/bank/absa" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-slate-300 hover:text-white hover:bg-slate-800 transition-colors">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#b8002b]"></span>
+                <span>Absa Group</span>
+              </a>
+              <a href="/bank/capitec" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-slate-300 hover:text-white hover:bg-slate-800 transition-colors">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#e0115f]"></span>
+                <span>Capitec Bank</span>
+              </a>
+            </div>
+          </div>
+
+          <a href="/compare" class="px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-900 transition-colors flex items-center gap-1.5">
+            <i data-lucide="scale" class="w-4 h-4 text-slate-400"></i>
+            <span>Comparison Tool</span>
+          </a>
+
+          <a href="/extracts-guide" class="px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-900 transition-colors flex items-center gap-1.5">
+            <i data-lucide="book-open" class="w-4 h-4 text-slate-400"></i>
+            <span>Extracts Guide</span>
+          </a>
+
+          <a href="/sandbox" class="px-3 py-2 rounded-xl text-xs font-medium text-rose-300 hover:text-rose-200 hover:bg-rose-500/10 border border-rose-500/20 transition-colors flex items-center gap-1.5">
+            <i data-lucide="zap" class="w-4 h-4 text-rose-400"></i>
+            <span>Anger Sandbox</span>
+          </a>
+
+          <a href="/reports" class="px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-900 transition-colors flex items-center gap-1.5">
+            <i data-lucide="file-code" class="w-4 h-4 text-slate-400"></i>
+            <span>Notebooks</span>
+          </a>
+        </div>
+
+        <!-- Right Action Pill -->
+        <div class="flex items-center gap-2.5">
+          <a href="/download/dataset/csv" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs font-mono text-slate-300 hover:text-white transition-all">
+            <i data-lucide="download" class="w-3.5 h-3.5 text-slate-400"></i>
+            <span>10-Yr CSV</span>
+          </a>
+          <a href="https://github.com/BongaManzini/telco-sentiment-sentinel" target="_blank" rel="noopener noreferrer" class="p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-700 transition-colors" title="GitHub Repository">
+            <i data-lucide="github" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Container -->
+  <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-slate-900 bg-slate-950/90 text-slate-500 text-xs py-8 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div>
+        <p class="font-medium text-slate-400">South African Banking & Telecom Sentiment Sentinel (2015 – 2024)</p>
+        <p class="text-slate-500 text-[11px] mt-0.5">
+          Extracting and analyzing 10 years of Integrated Annual Reports, DataEQ Sentiment Indices, Consulta SA-csi, and OBS Ombudsman records.
+        </p>
+      </div>
+      <div class="flex items-center gap-4 text-[11px] font-mono">
+        <span>BSc Informatics</span>
+        <span>•</span>
+        <a href="https://bongamanzini.github.io/portfolio/" target="_blank" class="hover:text-rose-400 transition-colors">Bonga Manzini Portfolio</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

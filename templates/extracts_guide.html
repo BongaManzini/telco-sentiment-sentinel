@@ -1,0 +1,251 @@
+{% extends "base.html" %}
+
+{% block title %}What Extracts are Important & Ways to Compare | SA Sentiment Sentinel{% endblock %}
+
+{% block content %}
+<div class="space-y-10 max-w-5xl mx-auto">
+
+  <!-- Header -->
+  <div class="border-b border-slate-800 pb-6">
+    <div class="flex items-center gap-2 mb-2">
+      <span class="px-2.5 py-1 rounded-full text-xs font-mono font-semibold bg-indigo-500/10 text-indigo-300 border border-indigo-500/30 flex items-center gap-1.5">
+        <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+        Informatics Methodology & Guide
+      </span>
+      <span class="text-xs font-mono text-slate-400">10-Year Analytical Blueprint</span>
+    </div>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+      What Extracts are Important & Ways to Compare Each Bank
+    </h1>
+    <p class="text-slate-400 text-sm sm:text-base mt-2 font-light leading-relaxed">
+      A comprehensive framework explaining why specific operational, sentiment, and financial metrics were extracted across the 10-year period (2015–2024), how telecommunications and infrastructure outages influence customer behavior, and how to rigorously compare South African banks.
+    </p>
+  </div>
+
+  <!-- Key Extracts Section -->
+  <div class="space-y-6">
+    <h2 class="text-xl font-bold text-white flex items-center gap-2">
+      <i data-lucide="crosshair" class="w-5 h-5 text-rose-400"></i>
+      <span>1. The Critical Extracts: What Matters and Why</span>
+    </h2>
+
+    <!-- Extract 1: Operational vs Reputational Sentiment -->
+    <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-7 shadow-xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-indigo-400"></span>
+          <span>Extract 1: Operational vs. Reputational Sentiment ("The Reality Gap")</span>
+        </h3>
+        <span class="text-xs font-mono text-indigo-400 font-semibold px-2 py-0.5 rounded bg-indigo-500/10 border border-indigo-500/20">Sentiment KPI</span>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-300 font-light leading-relaxed">
+        <strong>Why it matters:</strong> Corporate brand marketing campaigns frequently generate superficial positive PR ("Africanacity", "How can we help you?", "See Money Differently"). However, <strong>Operational Sentiment</strong> isolates customer grievances regarding real-time system performance: card swipes failing at checkout, delayed SMS OTPs, inaccessible mobile apps, and 45-minute call center queues.
+      </p>
+      <div class="bg-slate-950/70 rounded-2xl p-4 border border-slate-800/80 text-xs text-slate-300 font-mono space-y-1.5">
+        <div class="text-indigo-300 font-bold mb-1">Informatics Implication:</div>
+        <p>• When Operational Sentiment diverges by more than 25 points from Reputational Sentiment, an institution is experiencing acute service failure masking behind advertising spend.</p>
+        <p>• DataEQ / BrandsEye banking indices prove operational grievances account for over <strong>72% of all customer dissatisfaction</strong> in South African retail banking.</p>
+      </div>
+    </div>
+
+    <!-- Extract 2: The Outage Anger Index & Infrastructure Downtime -->
+    <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-7 shadow-xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+          <span>Extract 2: Outage Anger Index & Infrastructure Downtime</span>
+        </h3>
+        <span class="text-xs font-mono text-rose-400 font-semibold px-2 py-0.5 rounded bg-rose-500/10 border border-rose-500/20">Telecom / Uptime KPI</span>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-300 font-light leading-relaxed">
+        <strong>Why it matters:</strong> South Africa operates in a uniquely hostile infrastructure environment characterized by Eskom load shedding (Stages 1 to 6), cellular tower battery depletion, and municipal fiber cuts. When a cell tower goes offline, a customer's banking app times out with a 504 Gateway Error. 
+      </p>
+      <div class="bg-slate-950/70 rounded-2xl p-4 border border-slate-800/80 text-xs text-slate-300 font-mono space-y-1.5">
+        <div class="text-rose-400 font-bold mb-1">Informatics Implication:</div>
+        <p>• The customer directs their frustration directly at the bank ("Capitec is down again!"), even when the underlying root cause is telco power failure.</p>
+        <p>• The <strong>Anger Index (0–100)</strong> quantifies this acute stress by weighting outage terms (*"card swallowed"*, *"declined"*, *"no signal"*, *"unauthorized debit"*) and punctuation stress multipliers.</p>
+      </div>
+    </div>
+
+    <!-- Extract 3: Digital Pivot vs Branch Rationalization Paradox -->
+    <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-7 shadow-xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+          <span>Extract 3: Digital Shift vs. Branch Rationalization Paradox</span>
+        </h3>
+        <span class="text-xs font-mono text-amber-400 font-semibold px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/20">Operational KPI</span>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-300 font-light leading-relaxed">
+        <strong>Why it matters:</strong> Between 2015 and 2024, traditional banks aggressively closed brick-and-mortar branches (Standard Bank closed 104 branches in 2019 alone; Absa and FNB continuously consolidated) to trim expensive real estate and staffing costs, pushing customers to mobile applications.
+      </p>
+      <div class="bg-slate-950/70 rounded-2xl p-4 border border-slate-800/80 text-xs text-slate-300 font-mono space-y-1.5">
+        <div class="text-amber-400 font-bold mb-1">Informatics Implication:</div>
+        <p>• If digital literacy and smartphone connectivity in peri-urban and rural areas do not match branch closure velocity, customer anger escalates rapidly.</p>
+        <p>• Capitec inverted this trend: they expanded branches from 670 to 870 (+30%) while still growing app users to 13.4M, capturing mass-market customer trust.</p>
+      </div>
+    </div>
+
+    <!-- Extract 4: Ombudsman Complaints (OBS / NFO) -->
+    <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-7 shadow-xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          <span>Extract 4: Formal Ombudsman (OBS / NFO) Escalation Volume</span>
+        </h3>
+        <span class="text-xs font-mono text-emerald-400 font-semibold px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20">Regulatory KPI</span>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-300 font-light leading-relaxed">
+        <strong>Why it matters:</strong> Unlike casual social media complaints, a case escalated to the Ombudsman for Banking Services (OBS, now National Financial Ombud NFO) requires formal legal filing after internal bank complaints departments failed to resolve the issue.
+      </p>
+      <div class="bg-slate-950/70 rounded-2xl p-4 border border-slate-800/80 text-xs text-slate-300 font-mono space-y-1.5">
+        <div class="text-emerald-400 font-bold mb-1">Informatics Implication:</div>
+        <p>• Tracks systemic failure in fraud handling (phishing, SIM swap syndicates, ATM skimming).</p>
+        <p>• A higher percentage of cases resolved in favor of the customer reveals rigid or unhelpful frontline dispute policies.</p>
+      </div>
+    </div>
+
+    <!-- Extract 5: Telecom-Banking Convergence -->
+    <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-7 shadow-xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+          <span>Extract 5: Telecom-Banking Convergence (MVNOs & Super-Apps)</span>
+        </h3>
+        <span class="text-xs font-mono text-cyan-400 font-semibold px-2 py-0.5 rounded bg-cyan-500/10 border border-cyan-500/20">Convergence KPI</span>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-300 font-light leading-relaxed">
+        <strong>Why it matters:</strong> South African banks have transformed into Mobile Virtual Network Operators (MVNOs): FNB Connect (launched 2015, over 850k SIMs), Capitec Connect (launched 2022, non-expiring data), and Nedbank Avo. 
+      </p>
+      <div class="bg-slate-950/70 rounded-2xl p-4 border border-slate-800/80 text-xs text-slate-300 font-mono space-y-1.5">
+        <div class="text-cyan-400 font-bold mb-1">Informatics Implication:</div>
+        <p>• Banks now shoulder direct telecommunications sentiment: dropped calls, data billing errors, and porting disputes.</p>
+        <p>• Zero-rating banking app data traffic has become a non-negotiable retention factor in South Africa's high-data-cost market.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Framework: Ways to Compare Each Bank -->
+  <div class="space-y-6 pt-4 border-t border-slate-800">
+    <h2 class="text-xl font-bold text-white flex items-center gap-2">
+      <i data-lucide="scale" class="w-5 h-5 text-indigo-400"></i>
+      <span>2. The 4-Pillar Evaluation Framework: Ways to Compare Each Bank</span>
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 space-y-2">
+        <div class="flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+          <h4 class="text-sm font-bold text-white font-mono">Pillar 1: Operational Resilience Ratio</h4>
+        </div>
+        <p class="text-xs text-slate-300 font-light leading-relaxed">
+          <strong>Formula:</strong> (Digital Active Users × Annual Transactions) ÷ Critical Outages per Year.
+        </p>
+        <p class="text-xs text-slate-400">
+          Measures how reliably the bank delivers high-volume electronic services without catastrophic infrastructure failure.
+        </p>
+      </div>
+
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 space-y-2">
+        <div class="flex items-center gap-2">
+          <i data-lucide="heart-pulse" class="w-4 h-4 text-rose-400"></i>
+          <h4 class="text-sm font-bold text-white font-mono">Pillar 2: Sentiment Shock Elasticity</h4>
+        </div>
+        <p class="text-xs text-slate-300 font-light leading-relaxed">
+          <strong>Measure:</strong> The time required (in months/quarters) for Net Sentiment to recover to baseline following a severe crisis.
+        </p>
+        <p class="text-xs text-slate-400">
+          Demonstrated when Capitec recovered from its -18.4% Net Sentiment plunge during the August 2022 outage back into positive territory within 12 months.
+        </p>
+      </div>
+
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 space-y-2">
+        <div class="flex items-center gap-2">
+          <i data-lucide="zap" class="w-4 h-4 text-amber-400"></i>
+          <h4 class="text-sm font-bold text-white font-mono">Pillar 3: Digital Conversion Efficiency</h4>
+        </div>
+        <p class="text-xs text-slate-300 font-light leading-relaxed">
+          <strong>Measure:</strong> Growth in Digital Active App Users (%) relative to Capital Expenditure on IT & Cloud (R Billion).
+        </p>
+        <p class="text-xs text-slate-400">
+          Evaluates whether multi-billion Rand core banking modernizations (e.g. Nedbank Managed Evolution, Standard Bank Cloud) actually translated into customer acquisition and reduced friction.
+        </p>
+      </div>
+
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 space-y-2">
+        <div class="flex items-center gap-2">
+          <i data-lucide="award" class="w-4 h-4 text-indigo-400"></i>
+          <h4 class="text-sm font-bold text-white font-mono">Pillar 4: Regulatory Dispute Hygiene</h4>
+        </div>
+        <p class="text-xs text-slate-300 font-light leading-relaxed">
+          <strong>Measure:</strong> Formal OBS Ombudsman complaints per 100,000 active clients, combined with bank-favored resolution percentage.
+        </p>
+        <p class="text-xs text-slate-400">
+          Identifies whether an institution proactively solves customer grievances internally before external regulatory escalation.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Historical Case Studies: 10 Years in Review -->
+  <div class="space-y-4 pt-4 border-t border-slate-800">
+    <h2 class="text-xl font-bold text-white flex items-center gap-2">
+      <i data-lucide="file-text" class="w-5 h-5 text-amber-400"></i>
+      <span>3. Notable 10-Year Informatics Case Studies</span>
+    </h2>
+
+    <div class="space-y-4">
+      
+      <!-- Case 1 -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-1.5">
+          <h4 class="text-sm font-bold text-white">August 2022: Capitec's 48-Hour Nationwide Outage</h4>
+          <span class="text-[11px] font-mono text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded border border-rose-500/30">Sentiment Shock</span>
+        </div>
+        <p class="text-xs text-slate-300 font-light leading-relaxed">
+          On August 4–5, 2022, Capitec experienced a critical nationwide core infrastructure failure affecting its banking app, card transactions at point-of-sale, and ATM withdrawals. Despite holding South Africa's highest customer loyalty for nearly a decade, Capitec's <strong>Anger Index spiked to 69.8/100</strong> and <strong>Net Sentiment plunged from +18.5% to -18.4%</strong> in FY 2022. This case proved that operational reliability trumps brand equity when essential transactions are blocked.
+        </p>
+      </div>
+
+      <!-- Case 2 -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-1.5">
+          <h4 class="text-sm font-bold text-white">2018–2019: Absa's Barclays PLC Separation System Cutovers</h4>
+          <span class="text-[11px] font-mono text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/30">IT Replatforming</span>
+        </div>
+        <p class="text-xs text-slate-300 font-light leading-relaxed">
+          Decoupling Absa's systems from Barclays UK mainframes required hundreds of weekend cutovers. Unplanned timeouts in 2019 led to 19 major outage events and 1,690 OBS complaints, pushing Net Sentiment down to -26.8%. Following full independence in 2020, Absa stabilized its infrastructure, rebounding back to -6.5% Net Sentiment and 78.5 SA-csi by 2024.
+        </p>
+      </div>
+
+      <!-- Case 3 -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-1.5">
+          <h4 class="text-sm font-bold text-white">2019: Standard Bank's 104 Branch Closures</h4>
+          <span class="text-[11px] font-mono text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded border border-indigo-500/30">Network Rationalization</span>
+        </div>
+        <p class="text-xs text-slate-300 font-light leading-relaxed">
+          In early 2019, Standard Bank announced the closure of 104 branches affecting roughly 1,200 employees, accelerating its pivot to digital self-service. The move resulted in public anger across labor unions and retail depositors, causing 2019 Net Sentiment to drop to -24.5%. By 2024, digital transactions reached 3.82 billion annually, demonstrating the long-term payoff of painful digital transitions.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bottom CTA -->
+  <div class="pt-4 flex items-center justify-between border-t border-slate-800">
+    <a href="/compare" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-mono font-bold flex items-center gap-2 transition-colors">
+      <i data-lucide="scale" class="w-4 h-4"></i>
+      <span>Launch Comparison Tool</span>
+    </a>
+    <a href="/reports" class="text-xs font-mono text-slate-400 hover:text-white flex items-center gap-1">
+      <span>View Source Reports & Notebooks</span>
+      <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+    </a>
+  </div>
+
+</div>
+{% endblock %}

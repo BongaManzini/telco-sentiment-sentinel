@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block title %}Reports Library & Jupyter Notebooks | SA Sentiment Sentinel{% endblock %}
+
+{% block content %}
+<div class="space-y-10 max-w-5xl mx-auto">
+
+  <!-- Header -->
+  <div class="border-b border-slate-800 pb-6">
+    <div class="flex items-center gap-2 mb-2">
+      <span class="px-2.5 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 flex items-center gap-1.5">
+        <i data-lucide="folder-git-2" class="w-3.5 h-3.5"></i>
+        Data Repository & Jupyter Notebooks
+      </span>
+      <span class="text-xs font-mono text-slate-400">Open Science & Informatics Transparency</span>
+    </div>
+    <h1 class="text-3xl font-extrabold text-white tracking-tight">
+      10-Year Reports Library & Notebooks
+    </h1>
+    <p class="text-slate-400 text-xs sm:text-sm mt-2 font-light leading-relaxed">
+      Browse the underlying 10-year source materials, download individual Jupyter extraction notebooks for each of the 5 banks, and export clean structured datasets in CSV, JSON, and SQLite formats.
+    </p>
+  </div>
+
+  <!-- Master Datasets Download Cards -->
+  <div>
+    <h2 class="text-base font-bold text-white font-mono uppercase tracking-wider mb-4 flex items-center gap-2">
+      <i data-lucide="database" class="w-4 h-4 text-indigo-400"></i>
+      <span>Master Consolidated Datasets</span>
+    </h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      
+      <!-- CSV -->
+      <a href="/download/dataset/csv" class="group bg-slate-900/80 border border-slate-800 hover:border-indigo-500/50 rounded-2xl p-5 shadow-lg transition-all flex flex-col justify-between">
+        <div>
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
+            <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-sm font-bold text-white group-hover:text-indigo-400 transition-colors">Master Dataset (.CSV)</h3>
+          <p class="text-[11px] text-slate-400 mt-1 font-light">
+            Clean tabular CSV containing all 17 extracted indicators across 10 years for all 5 institutions.
+          </p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-indigo-400">
+          <span>Download CSV</span>
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+        </div>
+      </a>
+
+      <!-- JSON -->
+      <a href="/download/dataset/json" class="group bg-slate-900/80 border border-slate-800 hover:border-indigo-500/50 rounded-2xl p-5 shadow-lg transition-all flex flex-col justify-between">
+        <div>
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
+            <i data-lucide="file-json" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-sm font-bold text-white group-hover:text-indigo-400 transition-colors">Complete Schema (.JSON)</h3>
+          <p class="text-[11px] text-slate-400 mt-1 font-light">
+            Hierarchical JSON schema including institutional metadata, historical events, and annual arrays.
+          </p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-cyan-400">
+          <span>Download JSON</span>
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+        </div>
+      </a>
+
+      <!-- SQLite -->
+      <a href="/download/dataset/sqlite" class="group bg-slate-900/80 border border-slate-800 hover:border-indigo-500/50 rounded-2xl p-5 shadow-lg transition-all flex flex-col justify-between">
+        <div>
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
+            <i data-lucide="database" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-sm font-bold text-white group-hover:text-indigo-400 transition-colors">Relational SQLite (.DB)</h3>
+          <p class="text-[11px] text-slate-400 mt-1 font-light">
+            Standalone SQLite database file with index tables ready for SQL query pipelines.
+          </p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-amber-400">
+          <span>Download SQLite</span>
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- Jupyter Notebooks Section -->
+  <div>
+    <h2 class="text-base font-bold text-white font-mono uppercase tracking-wider mb-4 flex items-center gap-2">
+      <i data-lucide="file-code" class="w-4 h-4 text-rose-400"></i>
+      <span>Jupyter Extraction & Analytics Notebooks</span>
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {% for nb in notebooks %}
+      <div class="bg-slate-900/80 border border-slate-800 hover:border-slate-700 rounded-2xl p-5 shadow-xl flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">
+              {{ nb.bank }}
+            </span>
+            <span class="text-[11px] font-mono text-slate-500">.ipynb</span>
+          </div>
+          <h3 class="text-sm font-bold text-white mb-1.5">{{ nb.title }}</h3>
+          <p class="text-xs text-slate-400 font-light font-mono">
+            notebooks/{{ nb.filename }}
+          </p>
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+          <span class="text-[11px] text-slate-400">Python 3.12 • Pandas • Matplotlib</span>
+          <a href="/download/notebook/{{ nb.filename }}" class="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-700 text-xs font-mono text-indigo-300 hover:text-white flex items-center gap-1.5 transition-colors">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Download</span>
+          </a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Primary Report Sources Reference List -->
+  <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-7 shadow-xl space-y-4">
+    <h2 class="text-base font-bold text-white font-mono uppercase tracking-wider flex items-center gap-2">
+      <i data-lucide="library" class="w-4 h-4 text-amber-400"></i>
+      <span>10-Year Primary Literature & Reporting Corpora</span>
+    </h2>
+    <div class="space-y-3 text-xs text-slate-300 font-light">
+      <div class="bg-slate-950/60 rounded-xl p-3 border border-slate-800/80">
+        <strong class="text-white block font-medium mb-0.5">1. Integrated Annual Reports (2015 – 2024):</strong>
+        Audited Annual Financial Statements, Chief Information Officer (CIO) operational reports, and Sustainability reports for Standard Bank Group, FirstRand Limited, Nedbank Group, Absa Group (formerly Barclays Africa), and Capitec Bank Holdings.
+      </div>
+      <div class="bg-slate-950/60 rounded-xl p-3 border border-slate-800/80">
+        <strong class="text-white block font-medium mb-0.5">2. BrandsEye / DataEQ South African Banking Sentiment Index (2015 – 2024):</strong>
+        Annual longitudinal social media and review platform sentiment analysis auditing over 2.5 million public mentions per year, categorizing Operational, Customer Service, and Reputational sentiment.
+      </div>
+      <div class="bg-slate-950/60 rounded-xl p-3 border border-slate-800/80">
+        <strong class="text-white block font-medium mb-0.5">3. Consulta SA-csi (South African Customer Satisfaction Index):</strong>
+        Statistically calibrated customer satisfaction index, Net Promoter Scores (NPS), and perceived value metrics across the South African retail banking sector.
+      </div>
+      <div class="bg-slate-950/60 rounded-xl p-3 border border-slate-800/80">
+        <strong class="text-white block font-medium mb-0.5">4. Ombudsman for Banking Services (OBS / NFO) Annual Reports:</strong>
+        Formal statutory dispute resolution filings, tracking annual complaint numbers, ATM fraud, disputed debit orders, and percentage of findings in favor of the customer.
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

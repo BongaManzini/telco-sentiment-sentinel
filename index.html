@@ -35,7 +35,7 @@
           <span class="text-xs font-mono text-slate-400 hidden sm:inline">SA Informatics Master Portfolio</span>
         </div>
         <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white flex items-center gap-3">
-          <span> Telco Sentiment Sentinel</span>
+          <span>Telco Sentiment Sentinel</span>
         </h1>
         <p class="text-slate-400 text-sm sm:text-base mt-1 max-w-2xl font-light">
           Real-time NLP sentiment monitor and "Anger Index" detecting South African telecommunications outages across Twitter/X and social telemetries for Rain, Telkom, Vodacom, MTN, and Vumatel.
@@ -55,66 +55,116 @@
     </header>
 
     <!-- Anger Index Leaderboard Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 mb-8">
       
       <!-- Rain 5G -->
-      <div class="bg-slate-900/80 border border-rose-500/40 rounded-3xl p-6 shadow-xl relative overflow-hidden">
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="text-lg font-bold text-white">Rain 5G</h3>
-          <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-rose-500/20 text-rose-400 border border-rose-500/30 flex items-center gap-1">
-            <span class="w-1.5 h-1.5 rounded-full bg-rose-400 animate-ping"></span>
-            Outage Spike
-          </span>
+      <div class="bg-slate-900/80 border border-rose-500/40 rounded-3xl p-5 shadow-xl relative overflow-hidden flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-base font-bold text-white">Rain 5G</h3>
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-rose-500/20 text-rose-400 border border-rose-500/30 flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-rose-400 animate-ping"></span>
+              Outage Spike
+            </span>
+          </div>
+          <div class="flex items-baseline gap-2 mb-2">
+            <span class="text-3xl font-black font-mono text-rose-400">78.4</span>
+            <span class="text-[11px] font-mono text-slate-400">/ 100 Anger</span>
+          </div>
+          <p class="text-xs text-slate-300 font-light mb-4">
+            Red-light flashing disconnections in <strong>Sandton & Midrand</strong>. 420+ complaints/hr.
+          </p>
         </div>
-        <div class="flex items-baseline gap-2 mb-3">
-          <span class="text-4xl font-black font-mono text-rose-400">78.4</span>
-          <span class="text-xs font-mono text-slate-400">/ 100 Anger Index</span>
-        </div>
-        <p class="text-xs text-slate-300 font-light mb-4">
-          Cluster of red-light flashing disconnections reported in <strong>Sandton & Midrand</strong>. 420+ complaints in last 60 minutes.
-        </p>
         <div class="w-full bg-slate-950 rounded-full h-2 overflow-hidden">
           <div class="bg-rose-500 h-full rounded-full" style="width: 78.4%"></div>
         </div>
       </div>
 
       <!-- Telkom -->
-      <div class="bg-slate-900/80 border border-amber-500/30 rounded-3xl p-6 shadow-xl">
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="text-lg font-bold text-white">Telkom Mobile / DSL</h3>
-          <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-amber-500/20 text-amber-400 border border-amber-500/30">
-            Elevated Anger
-          </span>
+      <div class="bg-slate-900/80 border border-amber-500/30 rounded-3xl p-5 shadow-xl flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-base font-bold text-white">Telkom</h3>
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-amber-500/20 text-amber-400 border border-amber-500/30">
+              Elevated Anger
+            </span>
+          </div>
+          <div class="flex items-baseline gap-2 mb-2">
+            <span class="text-3xl font-black font-mono text-amber-400">72.1</span>
+            <span class="text-[11px] font-mono text-slate-400">/ 100 Anger</span>
+          </div>
+          <p class="text-xs text-slate-300 font-light mb-4">
+            Billing double-debits on LTE packages and 45-minute call center hold queues dominating sentiment.
+          </p>
         </div>
-        <div class="flex items-baseline gap-2 mb-3">
-          <span class="text-4xl font-black font-mono text-amber-400">72.1</span>
-          <span class="text-xs font-mono text-slate-400">/ 100 Anger Index</span>
-        </div>
-        <p class="text-xs text-slate-300 font-light mb-4">
-          Billing double-debits on LTE packages and 45-minute call center hold queues dominating user sentiment.
-        </p>
         <div class="w-full bg-slate-950 rounded-full h-2 overflow-hidden">
           <div class="bg-amber-500 h-full rounded-full" style="width: 72.1%"></div>
         </div>
       </div>
 
       <!-- Vumatel -->
-      <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 shadow-xl">
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="text-lg font-bold text-white">Vumatel Fibre</h3>
-          <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">
-            Moderate
-          </span>
+      <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-5 shadow-xl flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-base font-bold text-white">Vumatel Fibre</h3>
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">
+              Moderate
+            </span>
+          </div>
+          <div class="flex items-baseline gap-2 mb-2">
+            <span class="text-3xl font-black font-mono text-cyan-400">54.0</span>
+            <span class="text-[11px] font-mono text-slate-400">/ 100 Anger</span>
+          </div>
+          <p class="text-xs text-slate-300 font-light mb-4">
+            Municipal water trenching physical line severance in Randburg; repair crews dispatched on site.
+          </p>
         </div>
-        <div class="flex items-baseline gap-2 mb-3">
-          <span class="text-4xl font-black font-mono text-cyan-400">54.0</span>
-          <span class="text-xs font-mono text-slate-400">/ 100 Anger Index</span>
-        </div>
-        <p class="text-xs text-slate-300 font-light mb-4">
-          Isolated municipal water trenching physical line severance in Randburg; repair crews dispatched on site.
-        </p>
         <div class="w-full bg-slate-950 rounded-full h-2 overflow-hidden">
           <div class="bg-cyan-500 h-full rounded-full" style="width: 54%"></div>
+        </div>
+      </div>
+
+      <!-- Vodacom -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-5 shadow-xl flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-base font-bold text-white">Vodacom</h3>
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+              Normal
+            </span>
+          </div>
+          <div class="flex items-baseline gap-2 mb-2">
+            <span class="text-3xl font-black font-mono text-emerald-400">48.5</span>
+            <span class="text-[11px] font-mono text-slate-400">/ 100 Anger</span>
+          </div>
+          <p class="text-xs text-slate-300 font-light mb-4">
+            Localized tower battery backup depletion during Stage 4 load shedding; core network stable.
+          </p>
+        </div>
+        <div class="w-full bg-slate-950 rounded-full h-2 overflow-hidden">
+          <div class="bg-emerald-500 h-full rounded-full" style="width: 48.5%"></div>
+        </div>
+      </div>
+
+      <!-- MTN -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-5 shadow-xl flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-base font-bold text-white">MTN</h3>
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+              Lowest Anger
+            </span>
+          </div>
+          <div class="flex items-baseline gap-2 mb-2">
+            <span class="text-3xl font-black font-mono text-emerald-400">42.0</span>
+            <span class="text-[11px] font-mono text-slate-400">/ 100 Anger</span>
+          </div>
+          <p class="text-xs text-slate-300 font-light mb-4">
+            Solid urban 5G coverage and speeds (300+ Mbps); isolated peri-urban dead zones reported.
+          </p>
+        </div>
+        <div class="w-full bg-slate-950 rounded-full h-2 overflow-hidden">
+          <div class="bg-emerald-500 h-full rounded-full" style="width: 42%"></div>
         </div>
       </div>
 
@@ -170,7 +220,7 @@
           </div>
           <div class="flex justify-between items-center text-xs font-mono">
             <span class="text-slate-400">Classification:</span>
-            <span id="res-class" class="font-bold text-rose-300"> Critical Outage Panic</span>
+            <span id="res-class" class="font-bold text-rose-300">Critical Outage Panic</span>
           </div>
         </div>
       </div>
@@ -195,7 +245,8 @@
       { telco: 'Rain', user: '@tebogo_k', time: '3m ago', text: 'Rain 5G has been down in Sandton for 4 hours straight now. Red light flashing on router! Absolutely useless service.', score: 86.5, location: 'Sandton, JHB' },
       { telco: 'Telkom', user: '@karabo_za', time: '11m ago', text: 'Telkom billing charged me twice for LTE this month and customer care line is dead. Please fix this @TelkomZA', score: 74.0, location: 'Pretoria East' },
       { telco: 'Vumatel', user: '@dave_cape', time: '24m ago', text: 'Fibre cut in Randburg, trenching team sliced the main cable again. Zero ETA on reconnection.', score: 62.0, location: 'Randburg, JHB' },
-      { telco: 'Vodacom', user: '@sipho_m', time: '38m ago', text: 'Signal completely dropped during stage 4 load shedding in Soweto. Tower battery flat again?', score: 58.0, location: 'Soweto, JHB' }
+      { telco: 'Vodacom', user: '@sipho_m', time: '38m ago', text: 'Signal completely dropped during stage 4 load shedding in Soweto. Tower battery flat again?', score: 58.0, location: 'Soweto, JHB' },
+      { telco: 'MTN', user: '@lerato_c', time: '45m ago', text: 'MTN 5G speeds looking solid today at 340 Mbps in Cape Town CBD. No buffering on Netflix.', score: 28.0, location: 'Cape Town CBD' }
     ];
 
     function renderFeed() {
@@ -207,12 +258,15 @@
               <span class="font-bold text-white">${p.telco}</span>
               <span class="text-slate-500 text-[10px]">${p.user} • ${p.time}</span>
             </div>
-            <span class="px-2 py-0.5 rounded text-[10px] ${p.score >= 75 ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30' : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'}">
+            <span class="px-2 py-0.5 rounded text-[10px] ${p.score >= 75 ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30' : (p.score >= 50 ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30' : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30')}">
               Anger: ${p.score}/100
             </span>
           </div>
           <p class="text-slate-300 font-light leading-relaxed">${p.text}</p>
-          <span class="text-[10px] text-slate-500 block"> ${p.location}</span>
+          <span class="text-[10px] text-slate-500 flex items-center gap-1.5">
+            <i data-lucide="map-pin" class="w-3 h-3 text-slate-500"></i>
+            ${p.location}
+          </span>
         </div>
       `).join('');
       lucide.createIcons();
@@ -222,7 +276,7 @@
       const text = document.getElementById('custom-text').value.trim();
       if (!text) return;
 
-      let score = 25.0;
+      let score = 15.0;
       const keywords = ['down', 'no signal', 'red light', 'cut fibre', 'outage', 'useless', 'dead', 'scam', 'terrible', 'offline'];
       keywords.forEach(kw => {
         if (text.toLowerCase().includes(kw)) score += 14.5;
@@ -234,13 +288,13 @@
       const resClass = document.getElementById('res-class');
 
       if (score >= 75) {
-        resClass.textContent = ' Critical Outage Panic';
+        resClass.textContent = 'Critical Outage Panic';
         resClass.className = 'font-bold text-rose-400';
       } else if (score >= 50) {
-        resClass.textContent = '️ Elevated Customer Grievance';
+        resClass.textContent = 'Elevated Customer Grievance';
         resClass.className = 'font-bold text-amber-400';
       } else {
-        resClass.textContent = ' Routine Customer Inquiry';
+        resClass.textContent = 'Routine Customer Inquiry';
         resClass.className = 'font-bold text-emerald-400';
       }
 

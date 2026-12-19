@@ -1,0 +1,345 @@
+{% extends "base.html" %}
+
+{% block title %}{{ bank.name }} ({{ bank.ticker }}) | 10-Year Sentiment & Operational Extracts{% endblock %}
+
+{% block content %}
+<div class="space-y-8">
+
+  <!-- Breadcrumbs & Navigation -->
+  <div class="flex items-center gap-2 text-xs font-mono text-slate-400">
+    <a href="/" class="hover:text-slate-200 transition-colors">Sentinel Home</a>
+    <span>/</span>
+    <span>Banks</span>
+    <span>/</span>
+    <span class="text-white font-semibold">{{ bank.name }}</span>
+  </div>
+
+  <!-- Bank Profile Header Banner -->
+  <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      
+      <div>
+        <div class="flex items-center gap-3 mb-2">
+          <span class="w-4 h-4 rounded-full" style="background-color: {{ bank.color }};"></span>
+          <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-slate-950 border border-slate-800 text-slate-300">
+            {{ bank.ticker }}
+          </span>
+          <span class="text-xs font-mono text-indigo-400">Founded {{ bank.founded }}</span>
+          <span class="text-xs font-mono text-slate-400">• {{ bank.headquarters }}</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          {{ bank.name }}
+        </h1>
+        
+        <p class="text-sm font-mono text-slate-400 italic mt-1">
+          "{{ bank.tagline }}"
+        </p>
+
+        <p class="text-xs sm:text-sm text-slate-300 font-light mt-4 max-w-4xl leading-relaxed">
+          {{ bank.overview }}
+        </p>
+      </div>
+
+      <!-- Quick Download Action -->
+      <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 self-start lg:self-center">
+        <a href="/download/notebook/{{ bank.notebook_filename }}" class="px-4 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-mono font-bold flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/20 transition-all">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span>Download Notebook (.ipynb)</span>
+        </a>
+        <a href="/compare?banks={{ bank.bank_id }}" class="px-4 py-2.5 rounded-2xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white text-xs font-mono flex items-center justify-center gap-2 transition-colors">
+          <i data-lucide="scale" class="w-4 h-4 text-indigo-400"></i>
+          <span>Compare in Tool</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 10-Year Transformation Highlights Stat Cards -->
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    
+    <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5">
+      <div class="flex items-center justify-between text-slate-400 mb-1">
+        <span class="text-xs font-mono">Digital Active Users</span>
+        <i data-lucide="smartphone" class="w-4 h-4 text-emerald-400"></i>
+      </div>
+      <div class="text-2xl font-black font-mono text-white">
+        {{ highlights.start_users }}M <span class="text-slate-500 text-sm font-normal">→</span> {{ highlights.end_users }}M
+      </div>
+      <p class="text-[11px] font-mono text-emerald-400 mt-1">
+        +{{ highlights.user_growth_pct }}% 10-year growth
+      </p>
+    </div>
+
+    <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5">
+      <div class="flex items-center justify-between text-slate-400 mb-1">
+        <span class="text-xs font-mono">Branch Footprint Shift</span>
+        <i data-lucide="building" class="w-4 h-4 text-rose-400"></i>
+      </div>
+      <div class="text-2xl font-black font-mono text-white">
+        {{ highlights.start_branches }} <span class="text-slate-500 text-sm font-normal">→</span> {{ highlights.end_branches }}
+      </div>
+      <p class="text-[11px] font-mono {% if highlights.branch_change_pct < 0 %}text-rose-400{% else %}text-emerald-400{% endif %} mt-1">
+        {{ highlights.branch_change_pct }}% network change
+      </p>
+    </div>
+
+    <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5">
+      <div class="flex items-center justify-between text-slate-400 mb-1">
+        <span class="text-xs font-mono">10-Yr Avg Anger Index</span>
+        <i data-lucide="flame" class="w-4 h-4 text-amber-400"></i>
+      </div>
+      <div class="text-2xl font-black font-mono text-amber-400">
+        {{ highlights.avg_anger }} <span class="text-xs text-slate-400">/ 100</span>
+      </div>
+      <p class="text-[11px] text-slate-400 mt-1">Outage & system stress baseline</p>
+    </div>
+
+    <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5">
+      <div class="flex items-center justify-between text-slate-400 mb-1">
+        <span class="text-xs font-mono">Total OBS Complaints</span>
+        <i data-lucide="scale" class="w-4 h-4 text-indigo-400"></i>
+      </div>
+      <div class="text-2xl font-black font-mono text-indigo-300">
+        {{ highlights.total_complaints }}
+      </div>
+      <p class="text-[11px] text-slate-400 mt-1">Escalated banking disputes</p>
+    </div>
+
+  </div>
+
+  <!-- Dual Interactive Charts -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    
+    <!-- Chart 1: Sentiment vs Anger -->
+    <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 shadow-xl">
+      <div class="mb-4">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <i data-lucide="line-chart" class="w-4 h-4 text-indigo-400"></i>
+          <span>10-Year Sentiment vs. Outage Anger Index</span>
+        </h3>
+        <p class="text-xs text-slate-400">Correlation between public brand sentiment and telecom/core outage stress</p>
+      </div>
+      <div class="h-64">
+        <canvas id="sentimentAngerChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Chart 2: Digital Users vs Branches -->
+    <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 shadow-xl">
+      <div class="mb-4">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <i data-lucide="bar-chart-3" class="w-4 h-4 text-emerald-400"></i>
+          <span>Digital App Adoption vs. Physical Branches</span>
+        </h3>
+        <p class="text-xs text-slate-400">Active mobile banking users (M) alongside branch footprint evolution</p>
+      </div>
+      <div class="h-64">
+        <canvas id="digitalBranchChart"></canvas>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Key Historical Milestones & Tech Infrastructure Events -->
+  <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 shadow-xl">
+    <h3 class="text-base font-bold text-white flex items-center gap-2 mb-4">
+      <i data-lucide="history" class="w-4 h-4 text-amber-400"></i>
+      <span>Key Historical Infrastructure Milestones (2015 – 2024)</span>
+    </h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      {% for ev in events %}
+      <div class="bg-slate-950/70 border border-slate-800/80 rounded-2xl p-4">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">
+            FY {{ ev.year }}
+          </span>
+        </div>
+        <p class="text-xs text-slate-300 font-light leading-relaxed">
+          {{ ev.event_description }}
+        </p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Complete 10-Year Annual Extracts Table -->
+  <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 shadow-xl">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+      <div>
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <i data-lucide="table" class="w-4 h-4 text-indigo-400"></i>
+          <span>Comprehensive 10-Year Operational & Financial Extracts</span>
+        </h3>
+        <p class="text-xs text-slate-400">Extracted from Integrated Annual Reports, DataEQ, SA-csi, and OBS filings</p>
+      </div>
+      <a href="/download/dataset/csv" class="text-xs font-mono text-indigo-400 hover:text-indigo-300 flex items-center gap-1">
+        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+        <span>Download Full Master CSV</span>
+      </a>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-xs font-mono">
+        <thead class="bg-slate-950 text-slate-400 border-b border-slate-800">
+          <tr>
+            <th class="py-3 px-3">Year</th>
+            <th class="py-3 px-3">Net Sent (%)</th>
+            <th class="py-3 px-3">Op Sent (%)</th>
+            <th class="py-3 px-3">SA-csi</th>
+            <th class="py-3 px-3">Anger Index</th>
+            <th class="py-3 px-3">Major Outages</th>
+            <th class="py-3 px-3">Digital Users (M)</th>
+            <th class="py-3 px-3">Branches</th>
+            <th class="py-3 px-3">ATMs</th>
+            <th class="py-3 px-3">OBS Complaints</th>
+            <th class="py-3 px-3">IT Capex (R B)</th>
+            <th class="py-3 px-3">Earnings (R B)</th>
+            <th class="py-3 px-3">ROE (%)</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800/60 text-slate-300">
+          {% for m in metrics %}
+          <tr class="hover:bg-slate-800/30 transition-colors">
+            <td class="py-2.5 px-3 font-bold text-white">{{ m.year }}</td>
+            <td class="py-2.5 px-3 {% if m.net_sentiment_pct >= 0 %}text-emerald-400 font-semibold{% else %}text-rose-400{% endif %}">
+              {{ m.net_sentiment_pct }}%
+            </td>
+            <td class="py-2.5 px-3 text-slate-400">{{ m.operational_sentiment_pct }}%</td>
+            <td class="py-2.5 px-3 text-indigo-300 font-semibold">{{ m.sacsi_score }}</td>
+            <td class="py-2.5 px-3 {% if m.anger_index > 50 %}text-amber-400 font-semibold{% else %}text-slate-300{% endif %}">
+              {{ m.anger_index }}
+            </td>
+            <td class="py-2.5 px-3 text-slate-200">{{ m.critical_outage_incidents }}</td>
+            <td class="py-2.5 px-3 text-emerald-300 font-semibold">{{ m.digital_active_users_m }}M</td>
+            <td class="py-2.5 px-3 text-slate-300">{{ m.branch_count }}</td>
+            <td class="py-2.5 px-3 text-slate-400">{{ m.atm_count }}</td>
+            <td class="py-2.5 px-3 text-amber-300">{{ m.obs_complaints }}</td>
+            <td class="py-2.5 px-3 text-slate-300">R{{ m.it_capex_zar_b }}B</td>
+            <td class="py-2.5 px-3 text-slate-200">R{{ m.headline_earnings_zar_b }}B</td>
+            <td class="py-2.5 px-3 text-indigo-400 font-semibold">{{ m.roe_pct }}%</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const metricsData = {{ metrics | tojson }};
+  const years = metricsData.map(d => d.year);
+  const netSentiment = metricsData.map(d => d.net_sentiment_pct);
+  const angerIndex = metricsData.map(d => d.anger_index);
+  const digitalUsers = metricsData.map(d => d.digital_active_users_m);
+  const branches = metricsData.map(d => d.branch_count);
+
+  // Chart 1: Sentiment vs Anger Index
+  const ctx1 = document.getElementById('sentimentAngerChart').getContext('2d');
+  new Chart(ctx1, {
+    type: 'line',
+    data: {
+      labels: years,
+      datasets: [
+        {
+          label: 'Net Sentiment (%)',
+          data: netSentiment,
+          borderColor: '{{ bank.color }}',
+          backgroundColor: '{{ bank.color }}',
+          borderWidth: 2.5,
+          yAxisID: 'y1',
+          tension: 0.25
+        },
+        {
+          label: 'Anger Index (0-100)',
+          data: angerIndex,
+          borderColor: '#ef4444',
+          backgroundColor: '#ef4444',
+          borderWidth: 2,
+          borderDash: [5, 5],
+          yAxisID: 'y2',
+          tension: 0.25
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { labels: { color: '#94a3b8', font: { family: 'Plus Jakarta Sans', size: 11 } } }
+      },
+      scales: {
+        x: { grid: { color: 'rgba(51, 65, 85, 0.25)' }, ticks: { color: '#94a3b8', font: { family: 'JetBrains Mono' } } },
+        y1: {
+          type: 'linear',
+          position: 'left',
+          grid: { color: 'rgba(51, 65, 85, 0.25)' },
+          ticks: { color: '#94a3b8', font: { family: 'JetBrains Mono' }, callback: v => `${v}%` }
+        },
+        y2: {
+          type: 'linear',
+          position: 'right',
+          grid: { display: false },
+          ticks: { color: '#ef4444', font: { family: 'JetBrains Mono' } },
+          min: 0,
+          max: 100
+        }
+      }
+    }
+  });
+
+  // Chart 2: Digital Users vs Branches
+  const ctx2 = document.getElementById('digitalBranchChart').getContext('2d');
+  new Chart(ctx2, {
+    type: 'bar',
+    data: {
+      labels: years,
+      datasets: [
+        {
+          label: 'Digital Active Users (M)',
+          data: digitalUsers,
+          backgroundColor: '{{ bank.color }}',
+          borderRadius: 6,
+          yAxisID: 'y1'
+        },
+        {
+          type: 'line',
+          label: 'Branch Count',
+          data: branches,
+          borderColor: '#f59e0b',
+          backgroundColor: '#f59e0b',
+          borderWidth: 2.5,
+          pointRadius: 4,
+          yAxisID: 'y2'
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { labels: { color: '#94a3b8', font: { family: 'Plus Jakarta Sans', size: 11 } } }
+      },
+      scales: {
+        x: { grid: { color: 'rgba(51, 65, 85, 0.25)' }, ticks: { color: '#94a3b8', font: { family: 'JetBrains Mono' } } },
+        y1: {
+          type: 'linear',
+          position: 'left',
+          grid: { color: 'rgba(51, 65, 85, 0.25)' },
+          ticks: { color: '#94a3b8', font: { family: 'JetBrains Mono' }, callback: v => `${v}M` }
+        },
+        y2: {
+          type: 'linear',
+          position: 'right',
+          grid: { display: false },
+          ticks: { color: '#f59e0b', font: { family: 'JetBrains Mono' } }
+        }
+      }
+    }
+  });
+</script>
+{% endblock %}

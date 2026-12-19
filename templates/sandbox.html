@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+
+{% block title %}Interactive NLP Anger Index Sandbox | SA Sentiment Sentinel{% endblock %}
+
+{% block content %}
+<div class="space-y-8 max-w-4xl mx-auto">
+
+  <!-- Header -->
+  <div>
+    <div class="flex items-center gap-2 mb-2">
+      <span class="px-2.5 py-1 rounded-full text-xs font-mono font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/30 flex items-center gap-1.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-rose-400 animate-pulse"></span>
+        Real-Time NLP Inference Engine
+      </span>
+      <span class="text-xs font-mono text-slate-400">VADER + SA Telco/Banking Lexicon</span>
+    </div>
+    <h1 class="text-3xl font-extrabold text-white tracking-tight">
+      Interactive Grievance & Outage Anger Sandbox
+    </h1>
+    <p class="text-slate-400 text-xs sm:text-sm mt-1 font-light">
+      Type, paste, or select any customer complaint to analyze its sentiment polarity, categorize the operational failure, and compute its Outage Anger Index (0 to 100).
+    </p>
+  </div>
+
+  <!-- Sandbox Main Interface Card -->
+  <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
+    
+    <!-- Quick-Fill Presets -->
+    <div>
+      <label class="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider block mb-2">
+        Test Pre-Loaded Real-World Scenarios:
+      </label>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" class="preset-btn px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-700 text-xs text-slate-300 font-mono transition-colors" data-text="Capitec app crashed during stage 6 load shedding! Card declined at Woolworths with money in my account, absolute useless service!">
+          Capitec Stage 6 Decline
+        </button>
+        <button type="button" class="preset-btn px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-700 text-xs text-slate-300 font-mono transition-colors" data-text="Standard Bank closed our local branch and the only ATM swallowed my card. Holding for an hour on customer care!">
+          Standard Bank Branch / ATM
+        </button>
+        <button type="button" class="preset-btn px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-700 text-xs text-slate-300 font-mono transition-colors" data-text="FNB Connect charged me double debit for LTE data and customer care line is completely dead. Total scam!">
+          FNB Connect Double Debit
+        </button>
+        <button type="button" class="preset-btn px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-700 text-xs text-slate-300 font-mono transition-colors" data-text="Cannot login to Absa online banking, OTP delayed by 30 minutes and error 504 timeout on the mobile app.">
+          Absa 504 OTP Timeout
+        </button>
+        <button type="button" class="preset-btn px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-700 text-xs text-slate-300 font-mono transition-colors" data-text="Nedbank Money app transfer went through smoothly in 10 seconds with PayShap. Solid digital experience today.">
+          Nedbank PayShap Success
+        </button>
+      </div>
+    </div>
+
+    <!-- Text Area Input -->
+    <div>
+      <label for="complaintText" class="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider block mb-2">
+        Customer Complaint / Outage Text:
+      </label>
+      <textarea id="complaintText" rows="4" class="w-full bg-slate-950 border border-slate-800 rounded-2xl p-4 text-xs sm:text-sm font-mono text-slate-100 placeholder-slate-600 focus:outline-none focus:border-rose-500 transition-colors" placeholder="e.g. Banking app down in Sandton after power outage, cards blocked at supermarket..."></textarea>
+    </div>
+
+    <!-- Trigger Button -->
+    <div class="flex items-center justify-between">
+      <span class="text-xs font-mono text-slate-500">Character Count: <span id="charCount">0</span></span>
+      <button type="button" id="analyzeBtn" class="px-6 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-mono font-bold text-xs flex items-center gap-2 shadow-lg shadow-rose-600/25 transition-all">
+        <i data-lucide="zap" class="w-4 h-4"></i>
+        <span>Analyze Sentiment & Anger</span>
+      </button>
+    </div>
+
+    <!-- Results Panel (Hidden until analyzed) -->
+    <div id="resultsPanel" class="hidden pt-6 border-t border-slate-800 space-y-5">
+      
+      <!-- Top Badges -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Operational Category</span>
+          <span id="resCategory" class="px-3 py-1 rounded-xl text-xs font-mono font-bold bg-slate-950 border border-slate-800 text-slate-200">
+            Digital App / Login Outage
+          </span>
+        </div>
+        <div>
+          <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1 text-right">Severity Level</span>
+          <span id="resSeverity" class="px-3 py-1 rounded-xl text-xs font-mono font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30 flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-rose-400 animate-pulse"></span>
+            CRITICAL OUTAGE
+          </span>
+        </div>
+      </div>
+
+      <!-- Gauges & Metrics -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        
+        <!-- Anger Index Card -->
+        <div class="bg-slate-950/80 rounded-2xl p-5 border border-slate-800">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-mono text-slate-400">Outage Anger Index</span>
+            <span id="resAngerNum" class="text-3xl font-black font-mono text-rose-400">78.5</span>
+          </div>
+          <!-- Progress Bar -->
+          <div class="w-full bg-slate-900 rounded-full h-2.5 overflow-hidden mb-2">
+            <div id="resAngerBar" class="bg-gradient-to-r from-amber-500 to-rose-500 h-full rounded-full transition-all duration-500" style="width: 78.5%"></div>
+          </div>
+          <p class="text-[11px] text-slate-400">
+            Calculated via domain outage lexicons & stress multipliers.
+          </p>
+        </div>
+
+        <!-- VADER Sentiment Card -->
+        <div class="bg-slate-950/80 rounded-2xl p-5 border border-slate-800">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-mono text-slate-400">VADER Polarity Compound</span>
+            <span id="resVaderCompound" class="text-3xl font-black font-mono text-slate-200">-0.82</span>
+          </div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs text-slate-400">Classification:</span>
+            <span id="resVaderLabel" class="text-xs font-mono font-bold text-rose-400">Negative Sentiment</span>
+          </div>
+          <p class="text-[11px] text-slate-400">
+            Normalized compound polarity score (-1.0 to +1.0).
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Matched Grievance Keywords -->
+      <div class="bg-slate-950/60 rounded-2xl p-4 border border-slate-800/80">
+        <span class="text-[11px] font-mono text-slate-400 block mb-2">Detected Lexical Fault Trigger Words:</span>
+        <div id="resKeywords" class="flex flex-wrap gap-2">
+          <!-- Filled dynamically -->
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const textInput = document.getElementById('complaintText');
+  const charCount = document.getElementById('charCount');
+  const analyzeBtn = document.getElementById('analyzeBtn');
+  const resultsPanel = document.getElementById('resultsPanel');
+
+  const resCategory = document.getElementById('resCategory');
+  const resSeverity = document.getElementById('resSeverity');
+  const resAngerNum = document.getElementById('resAngerNum');
+  const resAngerBar = document.getElementById('resAngerBar');
+  const resVaderCompound = document.getElementById('resVaderCompound');
+  const resVaderLabel = document.getElementById('resVaderLabel');
+  const resKeywords = document.getElementById('resKeywords');
+
+  textInput.addEventListener('input', () => {
+    charCount.textContent = textInput.value.length;
+  });
+
+  // Preset buttons
+  document.querySelectorAll('.preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      textInput.value = btn.getAttribute('data-text');
+      charCount.textContent = textInput.value.length;
+      runAnalysis();
+    });
+  });
+
+  analyzeBtn.addEventListener('click', runAnalysis);
+
+  async function runAnalysis() {
+    const text = textInput.value.trim();
+    if (!text) {
+      alert("Please enter a customer grievance or outage message.");
+      return;
+    }
+
+    analyzeBtn.disabled = true;
+    analyzeBtn.innerHTML = `<span class="animate-spin inline-block w-4 h-4 border-2 border-current border-t-transparent rounded-full"></span> <span>Analyzing...</span>`;
+
+    try {
+      const response = await fetch('/api/analyze', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text })
+      });
+      const data = await response.json();
+
+      // Display results
+      resCategory.textContent = data.category;
+      resSeverity.textContent = data.severity;
+      
+      if (data.severity === 'CRITICAL OUTAGE') {
+        resSeverity.className = 'px-3 py-1 rounded-xl text-xs font-mono font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30 flex items-center gap-1.5';
+      } else if (data.severity === 'ELEVATED ANGER') {
+        resSeverity.className = 'px-3 py-1 rounded-xl text-xs font-mono font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30 flex items-center gap-1.5';
+      } else {
+        resSeverity.className = 'px-3 py-1 rounded-xl text-xs font-mono font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center gap-1.5';
+      }
+
+      resAngerNum.textContent = data.anger_index;
+      resAngerBar.style.width = `${Math.min(100, data.anger_index)}%`;
+
+      resVaderCompound.textContent = data.vader_compound.toFixed(2);
+      resVaderLabel.textContent = `${data.sentiment_label} Polarity`;
+      if (data.vader_compound > 0.1) {
+        resVaderCompound.className = 'text-3xl font-black font-mono text-emerald-400';
+        resVaderLabel.className = 'text-xs font-mono font-bold text-emerald-400';
+      } else if (data.vader_compound < -0.1) {
+        resVaderCompound.className = 'text-3xl font-black font-mono text-rose-400';
+        resVaderLabel.className = 'text-xs font-mono font-bold text-rose-400';
+      } else {
+        resVaderCompound.className = 'text-3xl font-black font-mono text-slate-300';
+        resVaderLabel.className = 'text-xs font-mono font-bold text-slate-400';
+      }
+
+      // Keywords
+      resKeywords.innerHTML = '';
+      if (data.matched_keywords && data.matched_keywords.length > 0) {
+        data.matched_keywords.forEach(kw => {
+          const pill = document.createElement('span');
+          pill.className = 'px-2.5 py-1 rounded-lg bg-rose-500/10 text-rose-300 border border-rose-500/20 text-xs font-mono';
+          pill.textContent = `"${kw}"`;
+          resKeywords.appendChild(pill);
+        });
+      } else {
+        resKeywords.innerHTML = '<span class="text-xs text-slate-500 italic">No specific outage trigger keywords detected.</span>';
+      }
+
+      resultsPanel.classList.remove('hidden');
+
+    } catch (err) {
+      console.error(err);
+      alert("Error analyzing text. Please check console.");
+    } finally {
+      analyzeBtn.disabled = false;
+      analyzeBtn.innerHTML = `<i data-lucide="zap" class="w-4 h-4"></i> <span>Analyze Sentiment & Anger</span>`;
+      lucide.createIcons();
+    }
+  }
+</script>
+{% endblock %}

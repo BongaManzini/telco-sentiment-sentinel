@@ -1,0 +1,254 @@
+{% extends "base.html" %}
+
+{% block title %}Multi-Bank Comparative Analytics | SA Sentiment Sentinel{% endblock %}
+
+{% block content %}
+<div class="space-y-8">
+
+  <!-- Header -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div>
+      <div class="flex items-center gap-2 mb-1">
+        <span class="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/30">
+          Cross-Institutional Comparison
+        </span>
+      </div>
+      <h1 class="text-3xl font-extrabold text-white tracking-tight">
+        Multi-Bank Longitudinal Comparison Tool
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-400 mt-1 max-w-3xl">
+        Select any combination of South African banks and operational, sentiment, or financial metrics to evaluate 10-year comparative trajectories.
+      </p>
+    </div>
+
+    <a href="/download/dataset/csv" class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs font-mono text-slate-300 hover:text-white flex items-center gap-1.5 self-start sm:self-center transition-colors">
+      <i data-lucide="download" class="w-4 h-4 text-slate-400"></i>
+      <span>Export Comparison CSV</span>
+    </a>
+  </div>
+
+  <!-- Interactive Filter Controls Form -->
+  <form method="GET" action="/compare" class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 shadow-xl space-y-5">
+    
+    <!-- Bank Selection Checkboxes -->
+    <div>
+      <label class="text-xs font-mono font-bold text-slate-300 uppercase tracking-wider block mb-2.5">
+        1. Select Banking Institutions:
+      </label>
+      <div class="flex flex-wrap gap-3">
+        {% for b in banks %}
+        <label class="flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-slate-950 border border-slate-800 hover:border-slate-700 cursor-pointer select-none transition-all">
+          <input type="checkbox" name="banks" value="{{ b.bank_id }}" {% if b.bank_id in selected_ids %}checked{% endif %} class="rounded bg-slate-900 border-slate-700 text-indigo-600 focus:ring-0">
+          <span class="w-2.5 h-2.5 rounded-full" style="background-color: {{ b.color }};"></span>
+          <span class="text-xs font-medium text-slate-200">{{ b.name }}</span>
+        </label>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Metric Selection Dropdown -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-slate-800/80">
+      
+      <div class="sm:col-span-2">
+        <label for="metric-select" class="text-xs font-mono font-bold text-slate-300 uppercase tracking-wider block mb-2">
+          2. Select Analytical Extract / Metric:
+        </label>
+        <select id="metric-select" name="metric" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs font-mono text-slate-200 focus:outline-none focus:border-indigo-500">
+          <optgroup label="Customer Sentiment & Grievances">
+            <option value="net_sentiment_pct" {% if metric == 'net_sentiment_pct' %}selected{% endif %}>Net Sentiment Score (%) [DataEQ Benchmark]</option>
+            <option value="operational_sentiment_pct" {% if metric == 'operational_sentiment_pct' %}selected{% endif %}>Operational Sentiment (%) [Uptime & Service Delivery]</option>
+            <option value="sacsi_score" {% if metric == 'sacsi_score' %}selected{% endif %}>SA-csi Customer Satisfaction Index (out of 100)</option>
+            <option value="anger_index" {% if metric == 'anger_index' %}selected{% endif %}>Outage Anger Index (0-100) [Sentinel NLP Engine]</option>
+            <option value="obs_complaints" {% if metric == 'obs_complaints' %}selected{% endif %}>Ombudsman (OBS / NFO) Formal Disputes</option>
+          </optgroup>
+          <optgroup label="Digital Infrastructure & Outages">
+            <option value="critical_outage_incidents" {% if metric == 'critical_outage_incidents' %}selected{% endif %}>Critical System Outage Events per Year</option>
+            <option value="digital_active_users_m" {% if metric == 'digital_active_users_m' %}selected{% endif %}>Active Mobile Banking App Users (Millions)</option>
+            <option value="digital_transactions_b" {% if metric == 'digital_transactions_b' %}selected{% endif %}>Annual Digital Transaction Volume (Billions)</option>
+            <option value="it_capex_zar_b" {% if metric == 'it_capex_zar_b' %}selected{% endif %}>IT, Cloud & Cybersecurity Capex (ZAR Billions)</option>
+          </optgroup>
+          <optgroup label="Physical Footprint & Financials">
+            <option value="branch_count" {% if metric == 'branch_count' %}selected{% endif %}>Physical Branch Network Count</option>
+            <option value="atm_count" {% if metric == 'atm_count' %}selected{% endif %}>Self-Service ATM Terminal Network</option>
+            <option value="headline_earnings_zar_b" {% if metric == 'headline_earnings_zar_b' %}selected{% endif %}>Headline Earnings (ZAR Billions)</option>
+            <option value="roe_pct" {% if metric == 'roe_pct' %}selected{% endif %}>Return on Equity (ROE %)</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <div class="flex items-end">
+        <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-mono font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/20 transition-all">
+          <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+          <span>Update Comparison</span>
+        </button>
+      </div>
+
+    </div>
+
+  </form>
+
+  <!-- Metric Information Banner -->
+  <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-4 flex items-center gap-3">
+    <div class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center flex-shrink-0">
+      <i data-lucide="info" class="w-4 h-4"></i>
+    </div>
+    <div>
+      <h3 class="text-xs font-bold text-white font-mono">
+        Viewing: {{ metric_info.label }} ({{ metric_info.unit }})
+      </h3>
+      <p class="text-xs text-slate-400 font-light mt-0.5">
+        {{ metric_info.desc }}
+      </p>
+    </div>
+  </div>
+
+  <!-- Dynamic Comparison Chart -->
+  <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 shadow-2xl">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-base font-bold text-white flex items-center gap-2">
+        <i data-lucide="line-chart" class="w-4 h-4 text-indigo-400"></i>
+        <span>10-Year Trajectory: {{ metric_info.label }}</span>
+      </h2>
+      <span class="text-xs font-mono text-slate-400">2015 – 2024</span>
+    </div>
+    <div class="h-80 w-full">
+      <canvas id="comparisonChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Comparative Matrix Table -->
+  <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 shadow-xl">
+    <h3 class="text-base font-bold text-white flex items-center gap-2 mb-4">
+      <i data-lucide="grid" class="w-4 h-4 text-indigo-400"></i>
+      <span>Tabular Comparison: {{ metric_info.label }}</span>
+    </h3>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-xs font-mono">
+        <thead class="bg-slate-950 text-slate-400 border-b border-slate-800">
+          <tr>
+            <th class="py-3 px-3">Fiscal Year</th>
+            {% for bid in selected_ids %}
+              {% set bmeta = (banks | selectattr("bank_id", "equalto", bid) | first) %}
+              <th class="py-3 px-3">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full" style="background-color: {{ bmeta.color }};"></span>
+                  <span>{{ bmeta.name }}</span>
+                </div>
+              </th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800/60 text-slate-300">
+          {% for y in years %}
+          <tr class="hover:bg-slate-800/30 transition-colors">
+            <td class="py-2.5 px-3 font-bold text-white">{{ y }}</td>
+            {% for bid in selected_ids %}
+              {% set cell_val = comparison_series[bid]["data"][loop.index0] %}
+              <td class="py-2.5 px-3 font-semibold text-slate-200">
+                {% if cell_val is not none %}
+                  {{ cell_val }}{% if metric_info.unit in ['%', '/100'] %}{{ metric_info.unit }}{% endif %}
+                {% else %}
+                  -
+                {% endif %}
+              </td>
+            {% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Analytical Takeaway / Interpretation Card -->
+  <div class="bg-gradient-to-r from-slate-900 via-indigo-950/20 to-slate-900 border border-indigo-500/20 rounded-3xl p-6 shadow-xl">
+    <div class="flex items-center gap-2.5 mb-2">
+      <i data-lucide="sparkles" class="w-5 h-5 text-indigo-400"></i>
+      <h3 class="text-sm font-bold text-white font-mono uppercase tracking-wider">
+        Comparative Informatics Synthesis
+      </h3>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-300 font-light mt-3 leading-relaxed">
+      <div>
+        <strong class="text-white block font-medium mb-1">Key Observation:</strong>
+        Notice how digital app active user growth is inversely related to physical branch closures across the traditional Big 4. Capitec stands as the sole exception, simultaneously expanding branches into peri-urban areas while tripling mobile app adoption.
+      </div>
+      <div>
+        <strong class="text-white block font-medium mb-1">Outage & Sentiment Elasticity:</strong>
+        In years with severe telecom and power disruptions (such as 2022's Stage 6 load shedding), banks with higher cloud resiliency and redundant battery power maintained superior Net Sentiment and lower Ombudsman dispute ratios.
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const compCtx = document.getElementById('comparisonChart').getContext('2d');
+  
+  const years = {{ years | tojson }};
+  const seriesData = {{ comparison_series | tojson }};
+  const metricUnit = {{ metric_info.unit | tojson }};
+  const metricLabel = {{ metric_info.label | tojson }};
+
+  const datasets = Object.keys(seriesData).map(key => {
+    const item = seriesData[key];
+    return {
+      label: item.name,
+      data: item.data,
+      borderColor: item.color,
+      backgroundColor: item.color,
+      borderWidth: 2.5,
+      pointRadius: 4,
+      pointHoverRadius: 6,
+      tension: 0.25
+    };
+  });
+
+  new Chart(compCtx, {
+    type: 'line',
+    data: {
+      labels: years,
+      datasets: datasets
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          position: 'top',
+          labels: { color: '#94a3b8', font: { family: 'Plus Jakarta Sans', size: 11 } }
+        },
+        tooltip: {
+          backgroundColor: '#0f172a',
+          titleColor: '#f8fafc',
+          bodyColor: '#cbd5e1',
+          borderColor: '#334155',
+          borderWidth: 1,
+          padding: 10,
+          callbacks: {
+            label: function(context) {
+              return `${context.dataset.label}: ${context.raw} ${metricUnit}`;
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          grid: { color: 'rgba(51, 65, 85, 0.25)' },
+          ticks: { color: '#94a3b8', font: { family: 'JetBrains Mono', size: 11 } }
+        },
+        y: {
+          grid: { color: 'rgba(51, 65, 85, 0.25)' },
+          ticks: { 
+            color: '#94a3b8',
+            font: { family: 'JetBrains Mono', size: 11 },
+            callback: value => `${value} ${metricUnit}`
+          }
+        }
+      }
+    }
+  });
+</script>
+{% endblock %}
